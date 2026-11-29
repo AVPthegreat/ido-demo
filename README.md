@@ -20,6 +20,10 @@ All keys and data in this repo are fake.
 3. Optionally, open a PR from `demo/live-cart` live and wait for the review.
 
 ## Running the tests
+`main` holds only this README. The code lives on the demo branches, and only `demo/clean-shipping` has tests (5 of them, all passing), so check that branch out first:
 ```
+git checkout demo/clean-shipping
+python3 -m pip install pytest
 python3 -m pytest tests/
 ```
+The other branches have no tests on purpose: their bugs are meant to be found by the review, not by a failing test.
