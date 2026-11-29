@@ -1,0 +1,5 @@
+# Python and pytest files made when the tests run
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
