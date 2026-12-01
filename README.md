@@ -27,3 +27,11 @@ python3 -m pip install pytest
 python3 -m pytest tests/
 ```
 The other branches have no tests on purpose: their bugs are meant to be found by the review, not by a failing test.
+
+## Reviewing a demo branch without GitHub
+Ido's command line can run the same review pipeline on a local diff, with no GitHub App and no PR:
+```
+git fetch origin demo/discount-check
+ido review-local --repo . --base main --head origin/demo/discount-check --out review.md
+```
+`--base` and `--head` take any git refs. `--out` also writes the review as markdown, and `--cache` reuses earlier model answers, so a re-run costs nothing. It needs a model API key set the same way as the Ido server.
