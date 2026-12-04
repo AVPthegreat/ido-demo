@@ -3,14 +3,16 @@
 A small, made-up shop codebase used to show how [Ido](https://github.com/apps/ido-review-g66) reviews pull requests.
 Ido is an AI pull-request reviewer that stays quiet unless it can point at a real bug.
 
-Each branch below is one demo case. Its PR is left open on purpose so the review can be shown; none of them is meant to be merged.
+Each branch below is one demo case. PRs #2 and #3 stay open on purpose so their reviews can be shown. PRs #1, #9 and #10 have been merged, so their planted bugs now live on `main` (see "What is on `main`" below).
 
 | Branch | PR | What it contains | What Ido should do |
 |---|---|---|---|
 | `demo/discount-check` | #2 | `best_discount` loops from index 1, so the first coupon is never tried (off-by-one) | One comment on that line, with the fix (`for c in coupons`) |
 | `demo/clean-shipping` | #3 | `shipping_fee` with tests; the code is correct | Nothing. Silence is the expected result |
 | `demo/live-cart` | (none yet) | `cart_total` ignores quantity, and `free_delivery` uses `>` where reaching the threshold should count | Comments on the real bugs only |
-| `feature/invoice-helpers` | #1 | Several planted problems at once: SQL built from user input, a shell command built from input, an off-by-one loop, a hard-coded demo key | Comments on each real problem; no style nits |
+| `feature/invoice-helpers` | #1 (merged) | Several planted problems at once: SQL built from user input, a shell command built from input, an off-by-one loop, a hard-coded demo key | Comments on each real problem; no style nits |
+| `demo/user-lookup` | #9 (merged) | `find_user` builds SQL from the email (injection), and the support API returns and logs `password_hash` | Two high-severity comments: injection and the hash leak |
+| `demo/order-export` | #10 (merged) | `orders_csv` loops to `len(orders) - 1`, so the last order is missing from the CSV | One comment on the loop, with the fix (`for o in orders`) |
 
 All keys and data in this repo are fake.
 
@@ -19,8 +21,19 @@ All keys and data in this repo are fake.
 2. Open PR #3 and show that Ido posted nothing on correct code.
 3. Optionally, open a PR from `demo/live-cart` live and wait for the review.
 
+## What is on `main`
+Because #1, #9 and #10 were merged, `main` now contains demo code with bugs **on purpose**. Do not copy it into a real project:
+
+| File | From | Planted problem |
+|---|---|---|
+| `app/payments.py` | #1 | SQL from input in `find_invoices`, `os.system` with input in `archive_invoice`, `range(len + 1)` in `total_due`, a fake hard-coded key |
+| `app/users.py` | #9 | SQL injection in `find_user`; `password_hash` returned to the browser and written to the log |
+| `app/export.py` | #10 | `orders_csv` drops the last order |
+
+The bugs are left in so the reviews on those PRs still point at real lines. A fix PR against `main` is a good way to show Ido approving a correct change.
+
 ## Running the tests
-`main` holds only this README. The code lives on the demo branches, and only `demo/clean-shipping` has tests (5 of them, all passing), so check that branch out first:
+The tests live on the demo branches, and only `demo/clean-shipping` has tests (5 of them, all passing), so check that branch out first:
 ```
 git checkout demo/clean-shipping
 python3 -m pip install pytest
