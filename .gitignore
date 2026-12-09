@@ -3,3 +3,6 @@ __pycache__/
 *.pyc
 .pytest_cache/
 .venv/
+
+# Output of `ido review-local --out review.md` (see README), so a local review is not committed by mistake
+review.md
