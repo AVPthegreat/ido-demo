@@ -21,6 +21,14 @@ All keys and data in this repo are fake.
 2. Open PR #3 and show that Ido posted nothing on correct code.
 3. Optionally, open a PR from `demo/live-cart` live and wait for the review.
 
+### Before going on stage (backup if the network fails)
+- Open PR #2 and PR #3 in browser tabs before your slot, so the reviews show even if the venue Wi-Fi is slow.
+- Run a local review once beforehand and keep the file, so there is something to show offline:
+  `ido review-local --repo . --base main --head origin/demo/discount-check --out review.md`
+  (`review.md` is git-ignored, so it is never committed by mistake).
+- Keep screenshots of Ido's comment on #2 and the empty review on #3 as a last resort.
+- A live PR from `demo/live-cart` depends on the network and the model answering in time: try it only if the room has a working connection, and fall back to the tabs above.
+
 ## What is on `main`
 Because #1, #2, #9 and #10 were merged, `main` now contains demo code with bugs **on purpose**. Do not copy it into a real project:
 
