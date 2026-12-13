@@ -41,6 +41,23 @@ Because #1, #2, #9 and #10 were merged, `main` now contains demo code with bugs 
 
 The bugs are left in so the reviews on those PRs still point at real lines. A fix PR against `main` is a good way to show Ido approving a correct change.
 
+### A ready fix PR (to show Ido approving correct code)
+The two smallest fixes take a minute on stage and have nothing for Ido to flag:
+
+| File | Line now | Change it to |
+|---|---|---|
+| `shop/discount.py` | `for i in range(1, len(coupons)):` then `coupons[i]` | `for c in coupons:` then `apply_discount(price, c)` |
+| `app/export.py` | `for i in range(len(orders) - 1):` then `o = orders[i]` | `for o in orders:` (drop the `o = orders[i]` line) |
+
+```
+git checkout -b demo/fix-loops main
+# make the two edits above
+git commit -am "Fix the off-by-one loops in best_discount and orders_csv"
+git push -u origin demo/fix-loops
+gh pr create --fill
+```
+Keep this PR unmerged after the demo (close it), so `main` keeps the planted bugs that the older reviews point at.
+
 ## Running the tests
 The tests live on the demo branches, and only `demo/clean-shipping` has tests (5 of them, all passing), so check that branch out first:
 ```
