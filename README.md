@@ -58,6 +58,15 @@ gh pr create --fill
 ```
 Keep this PR unmerged after the demo (close it), so `main` keeps the planted bugs that the older reviews point at.
 
+If the fix PR gets merged by mistake, put the planted bugs back with a revert of that merge (it keeps history, no force push):
+```
+git checkout main && git pull
+git log --merges --oneline -5          # find the "Merge pull request #<n> from .../demo/fix-loops" commit
+git revert -m 1 <merge-commit-sha>     # -m 1 keeps main's side, so only the fix is undone
+git push origin main                   # or push a branch and open a PR, if main is protected
+```
+Then check `shop/discount.py` loops from index 1 again, so the reviews on #2 point at a real line.
+
 ## Running the tests
 The tests live on the demo branches, and only `demo/clean-shipping` has tests (5 of them, all passing), so check that branch out first:
 ```
