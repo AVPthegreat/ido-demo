@@ -83,3 +83,13 @@ git fetch origin demo/discount-check
 ido review-local --repo . --base main --head origin/demo/discount-check --out review.md
 ```
 `--base` and `--head` take any git refs. `--out` also writes the review as markdown, and `--cache` reuses earlier model answers, so a re-run costs nothing. It needs a model API key set the same way as the Ido server.
+
+## A two-minute check before a demo
+Run these from a clone of this repo, a few minutes before you go on stage:
+```
+git fetch origin --prune
+git ls-remote --heads origin 'demo/*'      # the five demo branches should all be listed
+gh pr list --state open                    # the demo PRs you plan to show should still be open
+git log origin/main --oneline -3           # main should not contain a merged fix PR (see the section on undoing one)
+```
+If a demo branch is missing, or `main` already has the fix, follow the backup plan above instead of improvising on stage.
