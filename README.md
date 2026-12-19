@@ -16,6 +16,8 @@ Each branch below is one demo case. PR #3 stays open on purpose so its review ca
 
 All keys and data in this repo are fake.
 
+> **Warning:** `main` holds planted security bugs on purpose (SQL injection, a shell command built from input, a password hash sent to the browser and the log). Never deploy this code or copy it into a real project, and expect security scanners to flag it.
+
 ## Using it in a video or a live demo
 1. Open PR #2 (merged, still viewable) and show Ido's single comment: the line, why it breaks, and the fix.
 2. Open PR #3 and show that Ido posted nothing on correct code.
